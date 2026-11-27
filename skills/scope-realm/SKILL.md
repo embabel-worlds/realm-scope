@@ -250,7 +250,8 @@ two sources disagree on, a door nobody knew was open. Those are the reason the r
 | a Kubernetes namespace | `application-realm` | realm-kubernetes |
 | a database | the learn flow (`learn_sources`, `learn`, promote), then review the learned types into the realm | the appliance |
 | a repository or forge organisation | the `project-realm` skill | the appliance |
-| a Docker host, a cloud project or account, a list of servers | the realm that reads it, when the catalogue has one; otherwise say so and build the business half from the contracts alone | — |
+| a Docker host or Compose project | the `docker` skill: a GET-only socket proxy, a project as the boundary | realm-docker |
+| a cloud project or account, a list of servers | the realm that reads it, when the catalogue has one; otherwise say so and build the business half from the contracts alone | — |
 | a SaaS tenant | the realm for that product | — |
 
 An annex says how to look; this skill says what to do with what you saw.
