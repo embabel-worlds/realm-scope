@@ -5,6 +5,11 @@ description: "Build a realm around a SCOPE someone points at: a Kubernetes names
 
 # A realm around a scope
 
+The point of a realm around a scope: **AI-enable what someone works with and cares about, with
+zero change to it, and give them insight into how it works and how it performs.** Nothing inside
+the scope is modified; the world reads what the scope already produces, and where nothing collects
+its metrics, traces or logs, a collector beside it is the most that is added.
+
 A scope is a boundary somebody owns and can point at. Inside it are things that run, things that
 store, things that are called, and things that are written down about them. A realm around a scope
 is the world's understanding of that boundary in the owner's own terms: what it is for, what it can
