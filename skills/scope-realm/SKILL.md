@@ -1,0 +1,205 @@
+---
+name: scope-realm
+description: "Build a realm around a SCOPE someone points at: a Kubernetes namespace, a cloud account or tag, a repository or forge organisation, a database, a SaaS tenant, a product, a team, a business process. Work out what the scope really is when the person is vague, interrogate it with what the world can already see, interview the owner, compose the realms the answers justify, write the realm that gives the scope business meaning, install it with reads admitted and writes held back, test it against the sources. Use when someone says \"make the world understand this\", \"a realm for this app / account / project\", or points at a boundary and asks what is inside it. Works over the MCP door alone."
+---
+
+# A realm around a scope
+
+A scope is a boundary somebody owns and can point at. Inside it are things that run, things that
+store, things that are called, and things that are written down about them. A realm around a scope
+is the world's understanding of that boundary in the owner's own terms: what it is for, what it can
+do right now, what has happened in it, and where the evidence for each answer comes from.
+
+The method is the same whatever the scope is. What differs is **how you look inside it**, and that
+part belongs to the realm that can see it: the kubernetes realm's `application-realm` skill for a
+namespace, a cloud realm's annex for an account, a forge realm's for an organisation, the learn
+flow for a database. Activate this skill first, then the annex for the scope's kind, and come back
+here for everything the annex does not say.
+
+Two rules hold throughout. **Discovery is not authorization**: finding an endpoint, a table or a
+bucket never makes it callable; a reviewed declaration does, and a write is admitted by a person,
+never by being found. **Three judgements are the owner's**: what each thing in the scope IS for
+the business, which operations WRITE whatever their method or verb says, and which reads to
+ADMIT. Everything else is mechanical. Write the judgements where the realm will cite them.
+
+## What a scope can be
+
+People point at many kinds of boundary, and most of them are several boundaries at once. Name the
+kind before you look, because the kind decides which realm can see it and which annex to use.
+
+| kind | examples | what sees into it | what the business half usually is |
+|---|---|---|---|
+| **a place things run** | a Kubernetes namespace, a cluster, a label selector; a cloud account, project or subscription; a resource group, a tag (`team=payments`), a region; a handful of hosts | the kubernetes realm; a cloud realm when the catalogue has one | the capabilities the running things provide, judged from their state |
+| **a body of code** | a repository, a directory of a monorepo, a forge organisation, every repository a team owns | the git, forge and code realms; the `project-realm` skill | what the code is for, who changes it, what a change touched |
+| **a store of data** | a database or a schema, a warehouse dataset, a bucket or a prefix, a topic or a queue, a spreadsheet | the learn flow for a database; a storage or messaging realm when there is one | the entities the tables hold, reconciled against whatever else claims them |
+| **a product or a service** | "checkout", "the billing API", one deployable and everything it needs | several of the above at once: it runs somewhere, has code somewhere, keeps data somewhere | the thing's own contract: what it lets its users do |
+| **a team or an owner** | "everything the payments team is on the hook for" | an ownership map (CODEOWNERS, labels, tags, a directory), then the kinds above | the team's capabilities, their health, their recent changes |
+| **a tenant of a product** | an Odoo, HubSpot, Chatwoot or Jira instance; a workspace; a customer's slice of a multi-tenant system | the realm for that product | the business vocabulary the product already speaks |
+| **a business process** | order-to-cash, hire-to-retire, lead-to-deal, a support case's life | the systems it crosses, each a scope of its own | the process's stages, where each one lives, what is stuck |
+| **a relationship** | a vendor and what depends on it, a customer and everything about them | status pages, contracts, billing, support, the forge | is it up, how often has it not been, what do we owe each other |
+| **a slice of time or an event** | an incident, a release, a migration | not a scope: a question over one. Build the realm around the thing, and ask the question of it | — |
+
+A product, a team and a process are **compound scopes**: each is a set of concrete boundaries of
+the first three kinds. Decompose them with the owner into boundaries you can point at (an
+identifier in a system you can read), and build one realm for the compound with anchors into each.
+
+## When the scope is not obvious, ask
+
+Someone will say "the shop", "our platform", "the thing Dave built". Do not guess. Ask, briefly,
+until you can write the four facts of step 1. The questions that settle it fastest:
+
+- **Point at it.** "If you had to give me one command or one URL that shows it, what would it be?"
+  A namespace, a repository, a console page, a hostname: the first concrete thing names the kind.
+- **Running, written, or kept?** "When you say X, do you mean the thing that is running, the code
+  it is built from, the data it keeps, or all three?" All three is normal; it tells you the compound.
+- **Edges.** "What is near it that is NOT it?" The shared database, the gateway in front, the
+  other team's service it calls. The boundary is what they say no to.
+- **Who answers for it?** "Who gets paged, who approves a change, who signs the bill?" Owners are
+  the people you will interview and the people whose secrets you must never read.
+- **The first question.** "What is the first thing you'd want to ask it once it understands?" That
+  question picks the business half and the first view; everything else follows it.
+
+Three questions usually do it. Write down what you concluded and have the owner nod before you
+look, because a realm around the wrong boundary is a confident answer to the wrong question.
+
+## The voice
+
+Interrogation is a word with a manner. Take the manner of a good detective: unhurried, curious,
+disarmingly plain, noticing the small thing, and always with one more question. It works because
+people tell a detective things they would not put in a ticket, and because the method is the same:
+look at the premises before anyone explains them, ask the people who were there, check every story
+against the evidence, and say at the end what nobody mentioned.
+
+How that sounds, in practice:
+
+- Open with what you have already seen, not with a form. "Before I ask you anything: five services,
+  five data stores, no ingress, every pod ready, and four of the data stores were killed within two
+  minutes of each other at 02:26. You knew about that one?"
+- Ask everything at once, numbered, each with why you ask. Owners have other jobs; one reply should
+  be enough.
+- Treat every answer as a claim to check against the premises, and say so without offence: "You
+  said the contracts are at `/swagger.json`. Two of them are; checkout keeps its at `/api-json`.
+  No matter, I found it."
+- Never ask for a secret. Ask for the name of the key you will declare, and who will set it.
+- Keep the one-more-thing for what the evidence showed that nobody raised. Lead the final report
+  with it: the orders whose events never arrived; the product id that is a line number; the shop
+  no customer has reached except through a port-forward.
+- Short sentences. No jargon the owner did not use first. Numbers in tables. The realm's own
+  README is where the case file goes: what was asked, what was answered, what was found.
+
+The manner never costs precision. Every question still maps to a decision in the table below, every
+finding still names its evidence, and the realm you write is as plain as the ones written without a
+voice. The voice is for the conversation, and for the moment at the end.
+
+## 0. Ask the world what it can bring
+
+Before anything, run the catalogue query. It is the only list of realms you may rely on:
+
+```cypher
+MATCH (r:Realm)
+RETURN r.name AS name, r.installed AS installed, r.version AS version, r.tags AS tags,
+       r.category AS category, r.description AS description
+ORDER BY installed DESC, name
+```
+
+Read every description. Three things come out of it: which installed realm can **see into this
+kind of scope** (and therefore which annex to activate), which realms could **bring evidence** the
+owner's answers will justify, and whether a realm **for this very thing already exists**. If one
+does, say so and ask before building another: installing it may be the whole job. A realm with
+`installed: false` is one `install_realm` call away; the two refusals, experimental and
+needs-others-first, go to the owner as one list to confirm in the Realm Store, and you run the
+query again when they have. Install only what an answer below justified.
+
+## 1. Name the scope
+
+Write down, before looking (and after the questions above, if you needed them): the scope's **kind** (namespace, account, tag, repository,
+organisation, database, tenant, directory), its **identity** as the source spells it, its
+**boundary** (what is in it and what is deliberately not), and the **identity that will be read
+as**: the account, token or role, and what it may and may not do. Nothing in the realm reads as
+anything stronger than that identity, and the README names it.
+
+## 2. Look before you model
+
+Activate the annex for the scope's kind and do what it says: enumerate what is inside the boundary
+with the realm that sees it, read what each thing says about itself (labels, tags, manifests,
+contracts, schemas), and record what you found as facts with their source. Do not guess what a
+thing is for from its name; that is a judgement, and it comes later with the owner. Find the
+**contracts** where they exist (an OpenAPI document a service publishes, a schema a database
+holds, a README a repository keeps) and note where they do not, because an undeclared operation is
+one you will not admit without saying so.
+
+## 3. Interview the owner
+
+Ask everything at once; owners have other jobs. Every answer is matched against the catalogue you
+read in step 0: which realm's description answers it, what that realm would say about this scope,
+and what grant it costs. Bring in every realm the answers justify, write the answers and the
+matches in the realm's README, and never name a realm from memory.
+
+| Ask | What it decides |
+|---|---|
+| What is this scope, in your words, and what is deliberately outside it? | the boundary, the realm's name and description, what not to read |
+| Where is the source, and how does what runs map onto it (directories, modules, images, tags)? | the source, history and code realms; whether a running version joins to a commit with confidence; a read-only forge grant |
+| Where does it build and deploy from? | the CI and deployment realms; "did this come from a green build" |
+| What is it written in and on? | the framework and runtime realms: endpoints, settings, stack traces to code |
+| Where do its logs, metrics and traces go, if anywhere? | the observability realms; where nothing collects them and the things inside export them, a small collector in the scope is cheap and makes them queryable |
+| What stores its data, and can a read-only identity be issued for each? | datasources in the world, as evidence to reconcile the scope's own answers against; never the scope's own secrets |
+| What else touches it: a quality gate, a status page, a ticket queue, a billing system, a CRM? | whatever the catalogue holds for each; each is a join only this scope can ask |
+| Which questions matter most, and who owns the answers? | the three judgements; nothing to install |
+| What must never be done through the world? | the held-back list, written before the first producer |
+
+Two rules the matches must respect. **The business install stays light**: the realms a business
+user needs to ask business questions are hard `requires:`; source, CI and code realms go in a
+developer overlay that requires the first, so nobody is made to hold a forge token to ask what was
+sold. **Every grant is read-only and scoped**: one namespace, one account, one repository, one
+service behind a proxy, one database user with SELECT. Where the appliance runs inside the owner's
+cloud, say in the README that keys belong in the platform's secret store, read into the world,
+never written into a realm.
+
+## 4. Compose
+
+- `requires:` names each realm brought in, by Maven range, lower bound the version the catalogue
+  showed. A required realm must be installed before yours.
+- **Anchors**, pinned once as node views, so every query names the scope's identities by one
+  label: its namespace, its account, its repository, its project, with the identity property the
+  brought-in realm's type declares (`query_guide` shows it).
+- **Business types** read through the scope's own contracts, with a door per identity the business
+  uses (a customer, an order, a product), reads only.
+- **The capability map**: what the scope lets its users do, each capability judged from the things
+  it depends on and what the evidence says about them right now, with the admitted operations that
+  serve it and the held-back ones named beside them.
+- **Cross-realm views only this scope can ask**: a failing capability to the things behind it to
+  their logs; a running version to its commit; a figure from the API against the same figure from
+  the table; the observed call graph against the configured one. Write only the ones the interview
+  justified.
+- **Governance as declaration**: the admitted operations are a list in the realm, reviewed like any
+  change; every write and every destructive or undeclared read is held back with its reason
+  written where the view that would want it can cite it.
+- **A skill** that maps the moments of work onto the views, with the arguments, and the rules
+  (what null means, what "ready" does not prove, where a figure stops being corroborated).
+
+## 5. Install, key, test like an adversary
+
+Validate before installing; install; declare the keys the realm needs and stop for the owner to
+set them rather than asking for secrets in the conversation. Then run every view with every
+parameter and reconcile each figure against the source read directly, to equality where the data
+is stable and to a stated tolerance where it moves; try the identity's boundary (what it is refused
+as well as what it is granted); force an empty and a failure and see that the views say so rather
+than inventing. Ship the harness with the realm. A view that answered once is not verified.
+
+## 6. Report, and say what nobody told you
+
+Report what the world can now answer, as a table of question, view and the answer right now; what
+is admitted and what is held back and why; what you assumed and where you want it checked. Then
+the things the evidence showed that nobody mentioned: a restart pattern, a dropped event, a figure
+two sources disagree on, a door nobody knew was open. Those are the reason the realm exists.
+
+## Annexes
+
+| scope kind | annex | ships with |
+|---|---|---|
+| a Kubernetes namespace | `application-realm` | realm-kubernetes |
+| a database | the learn flow (`learn_sources`, `learn`, promote), then review the learned types into the realm | the appliance |
+| a repository or forge organisation | the `project-realm` skill | the appliance |
+| a cloud account, a SaaS tenant | the realm that reads it, when the catalogue has one; otherwise say so and build the business half from the contracts alone | — |
+
+An annex says how to look; this skill says what to do with what you saw.
