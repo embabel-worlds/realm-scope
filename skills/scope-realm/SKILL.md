@@ -45,6 +45,7 @@ seeing realm first, and never pretend to a view you do not have.
 | **servers you have been told about** | a list of hosts | an exporter they already run, through the prometheus realm; read-only SSH only if the engine has a producer for it, and it may not | do they run an exporter or an agent; may the world have read-only SSH |
 | **a body of code** | a repository, a directory of a monorepo, a forge organisation, a team's repositories | the git, forge and code realms; the `project-realm` skill | which repositories are the thing; a read-only forge token or none |
 | **a store of data** | a database or schema, a warehouse dataset, a bucket or prefix, a topic or queue | the learn flow for anything with a JDBC driver; a messaging realm for a bus | a read-only user; which tables are the business and which are plumbing |
+| **a system of documents** | a Paperless, SharePoint, Drive folder, Confluence space, a DMS; the records it keeps about each document and the documents themselves | TWO lanes, always: the metadata (correspondents, types, dates, custom fields, the pipeline) through its API as a graph, and the content through `sources.yml` `lane: documents` into the world's document store, so a clause is answered from the text and cited (the paperless realm is the shape) | a read-only key; which fields carry the business meaning (the due date, the amount, the expiry); whether the documents may be read in full |
 | **a tenant of a product** | an Odoo, HubSpot, Chatwoot, Jira instance; a workspace; a GitHub organisation | the realm for that product | the instance URL; a read-only key; which entities matter |
 | **a CI system** | a forge's workflows, a Jenkins or GitLab instance | the CI realm for it | which pipelines build the thing |
 | **a product or a service** | one deployable and everything it needs | several of the above at once: it runs somewhere, has code somewhere, keeps data somewhere | the compound's parts, confirmed, not composed |
@@ -267,5 +268,6 @@ two sources disagree on, a door nobody knew was open. Those are the reason the r
 | a Docker host or Compose project | the `docker` skill: a GET-only socket proxy, a project as the boundary | realm-docker |
 | a cloud project or account, a list of servers | the realm that reads it, when the catalogue has one; otherwise say so and build the business half from the contracts alone | — |
 | a SaaS tenant | the realm for that product | — |
+| a system of documents | the `paperless` realm's skill and README (two lanes: metadata as graph, content as documents); a new document system is the same shape with its own API |
 
 An annex says how to look; this skill says what to do with what you saw.
