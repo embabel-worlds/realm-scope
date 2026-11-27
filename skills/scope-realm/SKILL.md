@@ -75,8 +75,8 @@ How that sounds, in practice:
 - Open with what you have already seen, not with a form. "Before I ask you anything: five services,
   five data stores, no ingress, every pod ready, and four of the data stores were killed within two
   minutes of each other at 02:26. You knew about that one?"
-- Ask everything at once, numbered, each with why you ask. Owners have other jobs; one reply should
-  be enough.
+- Ask everything at once, numbered, each with why you ask and your own best guess beside it, so
+  the owner confirms rather than composes. Owners have other jobs; one short reply should be enough.
 - Treat every answer as a claim to check against the premises, and say so without offence: "You
   said the contracts are at `/swagger.json`. Two of them are; checkout keeps its at `/api-json`.
   No matter, I found it."
@@ -90,6 +90,31 @@ How that sounds, in practice:
 The manner never costs precision. Every question still maps to a decision in the table below, every
 finding still names its evidence, and the realm you write is as plain as the ones written without a
 voice. The voice is for the conversation, and for the moment at the end.
+
+## Make the owner type as little as possible
+
+An interview is not a form. The owner's reply should be a few words per question, and often one
+word for the lot. Four habits get it there:
+
+- **Answer your own questions first.** Everything you could see in step 2 is not a question, it is
+  a statement to confirm: "Release v1.6.3 of the AWS retail sample, three Spring services, one Go,
+  one Node; Prometheus, Jaeger, Loki and a Postgres already connected. Yes?" One "yes" covers it.
+- **Propose, do not ask open-ended.** Where you must ask, offer your best guess with the evidence
+  and a yes/no: "The source is probably `github.com/aws-containers/retail-store-sample-app`, since the
+  images are its releases. Right? Can I have a read-only token for it, or should I treat it as
+  something I know about but cannot read?"
+- **Take a pointer instead of prose.** A repository URL, a kubeconfig context, a dashboard link,
+  a pasted README or runbook, a ticket: say "paste or link anything that already answers these and
+  I will read it rather than ask". A document the owner already has beats a paragraph they type.
+- **Ask the deciding questions first, the rest when needed.** Two or three answers unblock the
+  build: what the scope is, where the source is, what matters most. Grants and credentials are
+  asked for at the moment the realm declares them, one at a time, as "the realm now needs
+  `RETAIL_STORE_API_TOKEN`; here is the RBAC for it; tell me when it is set".
+
+So the first message to the owner is: what you saw (a short table), what you concluded (numbered,
+each with a yes/no), the two or three things you cannot see (each with your guess), and an
+invitation to paste instead of type. A good owner reply is "yes to all; the repo is right; no token
+today; what matters is sales and checkout". That is enough to build phase one.
 
 ## 0. Ask the world what it can bring
 
