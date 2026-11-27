@@ -6,7 +6,8 @@ description: "Build a realm around a SCOPE someone points at: a Kubernetes names
 # A realm around a scope
 
 The point of a realm around a scope: **AI-enable what someone works with and cares about, with
-zero change to it, and give them insight into how it works and how it performs.** Nothing inside
+zero change to it, give them insight into how it works and how it performs, and let them vibe-code
+whatever interface they want over it, safely.** Nothing inside
 the scope is modified; the world reads what the scope already produces, and where nothing collects
 its metrics, traces or logs, a collector beside it is the most that is added.
 
@@ -234,6 +235,11 @@ never written into a realm.
   written where the view that would want it can cite it.
 - **A skill** that maps the moments of work onto the views, with the arguments, and the rules
   (what null means, what "ready" does not prove, where a figure stops being corroborated).
+- **Apps are the owner's to ask for.** Once the views exist, anyone may vibe-code whatever interface
+  they want over them (`vibe_app_brief`, `vibe_app_save`): it is safe because an app can call only
+  the world's admitted views and never a write, and it is theirs because they asked for it and
+  change it the same way. Ship the realm's own app as an example of what the views can carry, not
+  as the interface.
 
 ## 5. Install, key, test like an adversary
 
