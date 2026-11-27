@@ -25,23 +25,36 @@ ADMIT. Everything else is mechanical. Write the judgements where the realm will 
 ## What a scope can be
 
 People point at many kinds of boundary, and most of them are several boundaries at once. Name the
-kind before you look, because the kind decides which realm can see it and which annex to use.
+kind before you look, because the kind decides which realm can see it, which annex to use, and
+which one or two questions only the owner can answer. Where the catalogue has no realm that sees a
+kind, say so: offer the business half from the scope's own contracts, or propose building the
+seeing realm first, and never pretend to a view you do not have.
 
-| kind | examples | what sees into it | what the business half usually is |
+| kind | the boundary, as the source spells it | what sees into it | the owner's questions, at most |
 |---|---|---|---|
-| **a place things run** | a Kubernetes namespace, a cluster, a label selector; a cloud account, project or subscription; a resource group, a tag (`team=payments`), a region; a handful of hosts | the kubernetes realm; a cloud realm when the catalogue has one | the capabilities the running things provide, judged from their state |
-| **a body of code** | a repository, a directory of a monorepo, a forge organisation, every repository a team owns | the git, forge and code realms; the `project-realm` skill | what the code is for, who changes it, what a change touched |
-| **a store of data** | a database or a schema, a warehouse dataset, a bucket or a prefix, a topic or a queue, a spreadsheet | the learn flow for a database; a storage or messaging realm when there is one | the entities the tables hold, reconciled against whatever else claims them |
-| **a product or a service** | "checkout", "the billing API", one deployable and everything it needs | several of the above at once: it runs somewhere, has code somewhere, keeps data somewhere | the thing's own contract: what it lets its users do |
-| **a team or an owner** | "everything the payments team is on the hook for" | an ownership map (CODEOWNERS, labels, tags, a directory), then the kinds above | the team's capabilities, their health, their recent changes |
-| **a tenant of a product** | an Odoo, HubSpot, Chatwoot or Jira instance; a workspace; a customer's slice of a multi-tenant system | the realm for that product | the business vocabulary the product already speaks |
-| **a business process** | order-to-cash, hire-to-retire, lead-to-deal, a support case's life | the systems it crosses, each a scope of its own | the process's stages, where each one lives, what is stuck |
-| **a relationship** | a vendor and what depends on it, a customer and everything about them | status pages, contracts, billing, support, the forge | is it up, how often has it not been, what do we owe each other |
+| **a Kubernetes namespace** | the namespace | the kubernetes realm (`application-realm` annex) | which workloads are the application and which are platform, if the labels do not say |
+| **a Kubernetes cluster** | namespaces, Helm releases, `app.kubernetes.io/part-of`, Argo CD or Flux applications | the kubernetes realm, listing the candidates | "these are the boundaries I found; which are yours" |
+| **a Docker host or Compose project** | the Compose project label, or the host | a docker realm over the Engine API, read through a GET-only socket proxy | which project; may the world have the read-only proxy |
+| **a cloud project or account (GCP, AWS, Azure)** | the project, account or subscription; a label or tag within it | an asset-inventory door for the look (Cloud Asset Inventory, Resource Explorer, Resource Graph), then the realms the inventory justifies: managed Prometheus through the prometheus realm, the managed cluster through the kubernetes realm, the cloud's logs and traces through Loki- and Jaeger-shaped realms | which project or account; which label or tag marks the application; the read-only identity (a viewer service account, an assumed role) |
+| **servers you have been told about** | a list of hosts | an exporter they already run, through the prometheus realm; read-only SSH only if the engine has a producer for it, and it may not | do they run an exporter or an agent; may the world have read-only SSH |
+| **a body of code** | a repository, a directory of a monorepo, a forge organisation, a team's repositories | the git, forge and code realms; the `project-realm` skill | which repositories are the thing; a read-only forge token or none |
+| **a store of data** | a database or schema, a warehouse dataset, a bucket or prefix, a topic or queue | the learn flow for anything with a JDBC driver; a messaging realm for a bus | a read-only user; which tables are the business and which are plumbing |
+| **a tenant of a product** | an Odoo, HubSpot, Chatwoot, Jira instance; a workspace; a GitHub organisation | the realm for that product | the instance URL; a read-only key; which entities matter |
+| **a CI system** | a forge's workflows, a Jenkins or GitLab instance | the CI realm for it | which pipelines build the thing |
+| **a product or a service** | one deployable and everything it needs | several of the above at once: it runs somewhere, has code somewhere, keeps data somewhere | the compound's parts, confirmed, not composed |
+| **a team or an owner** | "everything the payments team is on the hook for" | an ownership map (CODEOWNERS, labels, tags, a directory), then the kinds above | which map is the truth |
+| **a business process** | order-to-cash, lead-to-deal, a support case's life | the systems it crosses, each a scope of its own | where each stage lives |
+| **a relationship** | a vendor and what depends on it; a customer and everything about them | status pages, contracts, billing, support, the forge | which systems hold it |
+| **any HTTP API with a contract** | a base URL and an OpenAPI document | the appliance's learn-an-API flow | a read-only key |
 | **a slice of time or an event** | an incident, a release, a migration | not a scope: a question over one. Build the realm around the thing, and ask the question of it | — |
 
 A product, a team and a process are **compound scopes**: each is a set of concrete boundaries of
-the first three kinds. Decompose them with the owner into boundaries you can point at (an
-identifier in a system you can read), and build one realm for the compound with anchors into each.
+the kinds above. Decompose them with the owner into boundaries you can point at (an identifier in
+a system you can read), and build one realm for the compound with anchors into each.
+
+Whatever the kind, the pattern of the first message is the same: the candidate boundaries you
+found, the identity you would read as and what it may not do, and the one or two things only the
+owner can decide. The owner points or corrects; they do not compose.
 
 ## When the scope is not obvious, ask
 
@@ -237,6 +250,7 @@ two sources disagree on, a door nobody knew was open. Those are the reason the r
 | a Kubernetes namespace | `application-realm` | realm-kubernetes |
 | a database | the learn flow (`learn_sources`, `learn`, promote), then review the learned types into the realm | the appliance |
 | a repository or forge organisation | the `project-realm` skill | the appliance |
-| a cloud account, a SaaS tenant | the realm that reads it, when the catalogue has one; otherwise say so and build the business half from the contracts alone | — |
+| a Docker host, a cloud project or account, a list of servers | the realm that reads it, when the catalogue has one; otherwise say so and build the business half from the contracts alone | — |
+| a SaaS tenant | the realm for that product | — |
 
 An annex says how to look; this skill says what to do with what you saw.
