@@ -46,6 +46,7 @@ seeing realm first, and never pretend to a view you do not have.
 | **a business process** | order-to-cash, lead-to-deal, a support case's life | the systems it crosses, each a scope of its own | where each stage lives |
 | **a relationship** | a vendor and what depends on it; a customer and everything about them | status pages, contracts, billing, support, the forge | which systems hold it |
 | **any HTTP API with a contract** | a base URL and an OpenAPI document | the appliance's learn-an-API flow | a read-only key |
+| **a person's own machine** | the desktop: the checkouts on disk, the notes, the browser history, the calendar and mail, Docker Desktop, what is running | the Me app's local sensors and the file-backed realms: git over local repositories, the markdown notes realm, the SQLite fan-out for browser history, the docker realm for Docker Desktop | one question, because the desktop holds everything: **"what do you care about?"** Your projects, your week, your reading, your writing, your money. The answer is the slice; nothing outside it is read, and nothing leaves the machine without saying so |
 | **a slice of time or an event** | an incident, a release, a migration | not a scope: a question over one. Build the realm around the thing, and ask the question of it | — |
 
 A product, a team and a process are **compound scopes**: each is a set of concrete boundaries of
@@ -70,7 +71,9 @@ until you can write the four facts of step 1. The questions that settle it faste
 - **Who answers for it?** "Who gets paged, who approves a change, who signs the bill?" Owners are
   the people you will interview and the people whose secrets you must never read.
 - **The first question.** "What is the first thing you'd want to ask it once it understands?" That
-  question picks the business half and the first view; everything else follows it.
+  question picks the business half and the first view; everything else follows it. For a scope
+  that holds everything, a desktop, an account, a whole cluster, it is the only question: "what do
+  you care about?" names the slice, and the slice is the scope.
 
 Three questions usually do it. Write down what you concluded and have the owner nod before you
 look, because a realm around the wrong boundary is a confident answer to the wrong question.
