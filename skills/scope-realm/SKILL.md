@@ -231,6 +231,15 @@ never written into a realm.
   their logs; a running version to its commit; a figure from the API against the same figure from
   the table; the observed call graph against the configured one. Write only the ones the interview
   justified.
+- **Every view reads through the pushdown.** A view that reaches a scanning producer with nothing
+  pushed reads the source from the top until its cap and answers over that prefix: right on the
+  rows you tested with, refused or wrong once the source grows. That realm is useless, however well
+  it tested. Filter a fetched label in a `WHERE` on its match, on a property its `pushdown:` names;
+  never `collect()` it and filter the list afterwards. A figure per entity reads through a keyed
+  producer joined from the entity, with the total pushed as an `aggregates` measure. A ranking
+  across every entity needs the source to group. The appliance refuses an unbounded view at save,
+  and `realm_install` and `realm_status` list a realm's as `unboundedViews`: fix every one before
+  you test anything else.
 - **Governance as declaration**: the admitted operations are a list in the realm, reviewed like any
   change; every write and every destructive or undeclared read is held back with its reason
   written where the view that would want it can cite it.
@@ -250,6 +259,11 @@ parameter and reconcile each figure against the source read directly, to equalit
 is stable and to a stated tolerance where it moves; try the identity's boundary (what it is refused
 as well as what it is granted); force an empty and a failure and see that the views say so rather
 than inventing. Ship the harness with the realm. A view that answered once is not verified.
+
+The harness's first check is that the realm has no unbounded view:
+`GET /api/v1/admin/kg/views/unbounded?realm=<name>` answers `{}`. It fails on the day the view is
+written, with ten rows in the source, instead of the day the source passes the cap. A realm whose
+harness lacks it is not finished.
 
 ## 6. Report, and say what nobody told you
 
